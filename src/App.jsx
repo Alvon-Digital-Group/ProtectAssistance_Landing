@@ -184,7 +184,25 @@ const faqItems = [
 
 const CONTACT_MAILTO =
   "mailto:serviceclient@protectassistance-app.fr?subject=Demande%20Protect%20Assistance";
-const MAINTENANCE_MODE = true; // Change to false to disable maintenance mode
+const STORAGE_KEY = "protect-assistance-maintenance-mode";
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || "admin-2026";
+
+function readMaintenanceMode() {
+  try {
+    const value = window.localStorage.getItem(STORAGE_KEY);
+    return value === "true";
+  } catch {
+    return false;
+  }
+}
+
+function writeMaintenanceMode(nextValue) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, String(Boolean(nextValue)));
+  } catch {
+    // Ignored: browser storage may be unavailable.
+  }
+}
 
 function MaintenancePage() {
   return (
@@ -1110,8 +1128,128 @@ function ScrollToTop() {
   return null;
 }
 
+function AdminPage({ maintenanceMode, setMaintenanceMode, adminPassword }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleLogin = (event) => {
+    event.preventDefault();
+
+    if (password === adminPassword) {
+      setIsAuthenticated(true);
+      setError("");
+      return;
+    }
+
+    setError("Mot de passe incorrect.");
+  };
+
+  const toggleMode = (nextValue) => {
+    writeMaintenanceMode(nextValue);
+    setMaintenanceMode(nextValue);
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="maintenance-page admin-page">
+        <div className="maintenance-card">
+          <img
+            src={logo}
+            alt="Logo Protect Assistance"
+            className="maintenance-logo"
+          />
+          <p className="eyebrow maintenance-eyebrow">Administration</p>
+          <h1>Accès au mode maintenance</h1>
+          <form onSubmit={handleLogin} className="admin-login-form">
+            <input
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Mot de passe admin"
+              className="admin-password-input"
+            />
+            {error && <p className="admin-error">{error}</p>}
+            <button type="submit" className="btn btn-primary">
+              Se connecter
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="maintenance-page admin-page">
+      <div className="maintenance-card">
+        <img
+          src={logo}
+          alt="Logo Protect Assistance"
+          className="maintenance-logo"
+        />
+        <p className="eyebrow maintenance-eyebrow">Administration</p>
+        <h1>État du site</h1>
+        <p className="maintenance-copy">
+          {maintenanceMode
+            ? "Le site est actuellement en mode maintenance."
+            : "Le site est actuellement en mode normal."}
+        </p>
+
+        <div className="maintenance-actions admin-actions">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => toggleMode(true)}
+          >
+            Mettre en maintenance
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => toggleMode(false)}
+          >
+            Reprendre le site
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="admin-logout"
+          onClick={() => setIsAuthenticated(false)}
+        >
+          Se déconnecter
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function App() {
-  if (MAINTENANCE_MODE) {
+  const location = useLocation();
+  const [maintenanceMode, setMaintenanceMode] = useState(() =>
+    readMaintenanceMode(),
+  );
+
+  useEffect(() => {
+    const syncMaintenanceMode = () => setMaintenanceMode(readMaintenanceMode());
+
+    syncMaintenanceMode();
+    window.addEventListener("storage", syncMaintenanceMode);
+
+    return () => window.removeEventListener("storage", syncMaintenanceMode);
+  }, []);
+
+  if (location.pathname === "/admin") {
+    return (
+      <AdminPage
+        maintenanceMode={maintenanceMode}
+        setMaintenanceMode={setMaintenanceMode}
+        adminPassword={ADMIN_PASSWORD}
+      />
+    );
+  }
+
+  if (maintenanceMode) {
     return <MaintenancePage />;
   }
 
@@ -1120,12 +1258,22 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route
+          path="/admin"
+          element={
+            <AdminPage
+              maintenanceMode={maintenanceMode}
+              setMaintenanceMode={setMaintenanceMode}
+              adminPassword={ADMIN_PASSWORD}
+            />
+          }
+        />
         <Route path="/fonctionnalites/:slug" element={<FeatureDetailPage />} />
         <Route
           path="/mentions-legales"
           element={
             <LegalPage
-              title="Mentions légales"
+              title="Mentions légaux"
               intro="Les informations ci-dessous décrivent l’identité et les conditions d’utilisation du service Protect Assistance."
               sections={[
                 {
