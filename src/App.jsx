@@ -1193,7 +1193,6 @@ function AdminPage({ maintenanceMode, setMaintenanceMode, adminPassword }) {
   const toggleMode = async (nextValue) => {
     await writeMaintenanceMode(nextValue);
     setMaintenanceMode(nextValue);
-    window.location.reload();
   };
 
   if (!isAuthenticated) {
@@ -1286,6 +1285,10 @@ function App() {
 
     syncMaintenanceMode();
 
+    const intervalId = window.setInterval(() => {
+      syncMaintenanceMode();
+    }, 5000);
+
     const handleStorageChange = () => {
       syncMaintenanceMode();
     };
@@ -1294,6 +1297,7 @@ function App() {
 
     return () => {
       active = false;
+      window.clearInterval(intervalId);
       window.removeEventListener("storage", handleStorageChange);
     };
   }, []);
