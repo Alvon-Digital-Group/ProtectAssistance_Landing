@@ -1284,11 +1284,16 @@ function App() {
     };
 
     syncMaintenanceMode();
-    window.addEventListener("storage", syncMaintenanceMode);
+
+    const handleStorageChange = () => {
+      syncMaintenanceMode();
+    };
+
+    window.addEventListener("storage", handleStorageChange);
 
     return () => {
       active = false;
-      window.removeEventListener("storage", syncMaintenanceMode);
+      window.removeEventListener("storage", handleStorageChange);
     };
   }, []);
 
