@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { createClient } from "@supabase/supabase-js";
 import logo from "../image/logoProtectAssistance.jpg";
 import appMobileImg from "../image/app_mobile.jpeg";
 import { featureCatalog, featureMap } from "./data/features";
@@ -186,8 +187,14 @@ const CONTACT_MAILTO =
   "mailto:serviceclient@protectassistance-app.fr?subject=Demande%20Protect%20Assistance";
 const STORAGE_KEY = "protect-assistance-maintenance-mode";
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || "admin-2026";
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const supabase =
+  SUPABASE_URL && SUPABASE_ANON_KEY
+    ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
 
-function readMaintenanceMode() {
+function readMaintenanceModeLocal() {
   try {
     const value = window.localStorage.getItem(STORAGE_KEY);
     return value === "true";
@@ -196,11 +203,49 @@ function readMaintenanceMode() {
   }
 }
 
-function writeMaintenanceMode(nextValue) {
+function writeMaintenanceModeLocal(nextValue) {
   try {
     window.localStorage.setItem(STORAGE_KEY, String(Boolean(nextValue)));
   } catch {
     // Ignored: browser storage may be unavailable.
+  }
+}
+
+async function readMaintenanceMode() {
+  if (!supabase) {
+    return readMaintenanceModeLocal();
+  }
+
+  const { data, error } = await supabase
+    .from("site_settings")
+    .select("maintenance_mode")
+    .eq("id", "app")
+    .maybeSingle();
+
+  if (error || !data) {
+    return readMaintenanceModeLocal();
+  }
+
+  return Boolean(data.maintenance_mode);
+}
+
+async function writeMaintenanceMode(nextValue) {
+  if (!supabase) {
+    writeMaintenanceModeLocal(nextValue);
+    return;
+  }
+
+  const { error } = await supabase.from("site_settings").upsert(
+    {
+      id: "app",
+      maintenance_mode: Boolean(nextValue),
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "id" },
+  );
+
+  if (error) {
+    writeMaintenanceModeLocal(nextValue);
   }
 }
 
@@ -1145,8 +1190,8 @@ function AdminPage({ maintenanceMode, setMaintenanceMode, adminPassword }) {
     setError("Mot de passe incorrect.");
   };
 
-  const toggleMode = (nextValue) => {
-    writeMaintenanceMode(nextValue);
+  const toggleMode = async (nextValue) => {
+    await writeMaintenanceMode(nextValue);
     setMaintenanceMode(nextValue);
   };
 
@@ -1226,17 +1271,25 @@ function AdminPage({ maintenanceMode, setMaintenanceMode, adminPassword }) {
 
 function App() {
   const location = useLocation();
-  const [maintenanceMode, setMaintenanceMode] = useState(() =>
-    readMaintenanceMode(),
-  );
+  const [maintenanceMode, setMaintenanceMode] = useState(false);
 
   useEffect(() => {
-    const syncMaintenanceMode = () => setMaintenanceMode(readMaintenanceMode());
+    let active = true;
+
+    const syncMaintenanceMode = async () => {
+      const mode = await readMaintenanceMode();
+      if (active) {
+        setMaintenanceMode(mode);
+      }
+    };
 
     syncMaintenanceMode();
     window.addEventListener("storage", syncMaintenanceMode);
 
-    return () => window.removeEventListener("storage", syncMaintenanceMode);
+    return () => {
+      active = false;
+      window.removeEventListener("storage", syncMaintenanceMode);
+    };
   }, []);
 
   if (location.pathname === "/admin") {
