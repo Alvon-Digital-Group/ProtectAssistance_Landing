@@ -1193,6 +1193,7 @@ function AdminPage({ maintenanceMode, setMaintenanceMode, adminPassword }) {
   const toggleMode = async (nextValue) => {
     await writeMaintenanceMode(nextValue);
     setMaintenanceMode(nextValue);
+    window.location.reload();
   };
 
   if (!isAuthenticated) {
