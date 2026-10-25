@@ -120,11 +120,11 @@ const plans = [
   },
   {
     name: "Pack Famille",
-    price: "30€ / mois (min. 3 pers)",
+    price: "30€ / mois (3 pers.)",
     description:
-      "Conçu pour protéger toute la famille avec un tarif groupe avantageux.",
+      "30 €/mois pour 3 personnes, puis 12 €/mois par personne supplémentaire, jusqu'à 5 personnes.",
     features: [
-      "Jusqu'à plusieurs membres reliés",
+      "De 3 à 5 personnes",
       "Gestion des profils famille",
       "Alertes partagées en temps réel",
     ],
