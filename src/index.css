@@ -1588,6 +1588,11 @@ a {
   justify-content: center;
 }
 
+.mockup-stage {
+  display: flex;
+  justify-content: center;
+}
+
 .download-qr-card {
   width: min(320px, 100%);
   padding: 1.4rem;
@@ -1599,22 +1604,19 @@ a {
 }
 
 .app-preview {
-  width: min(220px, 100%);
-  aspect-ratio: 9 / 16;
+  width: 100%;
   margin: 0 auto 1rem;
-  border-radius: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(7, 19, 33, 0.12);
-  background: #0b1220;
-  box-shadow: 0 14px 34px rgba(7, 19, 33, 0.14);
+  border-radius: 24px;
+  line-height: 0;
 }
 
 .app-preview-image {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  object-fit: unset;
+  border-radius: 24px;
 }
 
 .qr-caption {
