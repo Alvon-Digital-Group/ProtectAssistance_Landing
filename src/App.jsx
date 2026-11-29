@@ -1383,19 +1383,147 @@ function App() {
           element={
             <LegalPage
               title="Politique de confidentialité"
-              intro="Protect Assistance traite vos données avec rigueur et transparence dans le respect des exigences applicables."
+              intro="Protect Assistance traite vos données avec rigueur et transparence, dans le respect du Règlement Général sur la Protection des Données (RGPD) et des exigences applicables aux services mobiles."
               sections={[
                 {
-                  title: "Collecte des données",
-                  text: "Nous collectons uniquement les données nécessaires au bon fonctionnement du service et à la sécurité des utilisateurs.",
+                  title: "1. Responsable du traitement",
+                  text: (
+                    <>
+                      Le service Protect Assistance est édité par :
+                      <br />
+                      <br />
+                      Société : Alvon Digital Group
+                      <br />
+                      Adresse : 163 rue Becquerel, 59500 Douai, France
+                      <br />
+                      Contact confidentialité :{" "}
+                      <a href="mailto:alvondigitalgroup@gmail.com">
+                        alvondigitalgroup@gmail.com
+                      </a>
+                    </>
+                  ),
                 },
                 {
-                  title: "Utilisation",
-                  text: "Les données sont utilisées pour fournir les services demandés, améliorer l’expérience et sécuriser l’accès.",
+                  title: "2. Collecte des données",
+                  text: (
+                    <>
+                      Nous collectons uniquement les données strictement
+                      nécessaires au fonctionnement du service, à la gestion de
+                      l'accès et à la sécurité des utilisateurs.
+                      <br />
+                      <br />
+                      <strong>Compte et accès :</strong> adresse e-mail,
+                      identifiants de connexion, date d'inscription (pour le
+                      suivi de la période d'essai) et statut d'abonnement.
+                      <br />
+                      <br />
+                      <strong>Alertes et sécurité :</strong> selon les fonctions
+                      activées par l'utilisateur, position géographique (précise
+                      ou approximative), contacts d'urgence désignés, messages
+                      ou alertes déclenchés par l'utilisateur et signaux de
+                      déclenchement (boutons physiques, alertes domicile ou
+                      détection de mouvement/chute si activés).
+                      <br />
+                      <br />
+                      <strong>Abonnements et paiements :</strong> informations
+                      de facturation et d'abonnement traitées par notre
+                      prestataire de paiement sécurisé Stripe lors de la
+                      souscription sur notre site web. Les coordonnées bancaires
+                      complètes ne sont pas stockées directement sur nos
+                      serveurs applicatifs.
+                      <br />
+                      <br />
+                      <strong>Technique et diagnostics :</strong> informations
+                      techniques de base (type d'appareil, version du système
+                      d'exploitation, journaux d'erreurs) nécessaires à la
+                      stabilité et à la sécurité de l'application.
+                    </>
+                  ),
                 },
                 {
-                  title: "Protection",
-                  text: "Des mesures de sécurité adaptées sont mises en œuvre pour protéger vos données et votre vie privée.",
+                  title: "3. Utilisation des données",
+                  text: (
+                    <>
+                      Les données collectées sont utilisées pour :
+                      <br />
+                      <br />
+                      • Créer et gérer votre compte utilisateur, vérifier votre
+                      période d'essai et confirmer l'état de votre abonnement
+                      actif.
+                      <br />
+                      <br />
+                      • Déclencher et transmettre les alertes et informations
+                      d'assistance vers les destinataires ou canaux configurés
+                      par l'utilisateur.
+                      <br />
+                      <br />• Prévenir les abus, sécuriser l'accès au service et
+                      maintenir la fiabilité technique de l'application.
+                    </>
+                  ),
+                },
+                {
+                  title: "4. Protection, partage et sous-traitants",
+                  text: (
+                    <>
+                      Des mesures techniques et organisationnelles adaptées,
+                      notamment le chiffrement des communications en transit via
+                      HTTPS et le contrôle strict des accès, protègent vos
+                      données et votre vie privée.
+                      <br />
+                      <br />
+                      <strong>Aucune vente de données :</strong> Alvon Digital
+                      Group ne vend ni ne loue vos données personnelles à des
+                      tiers.
+                      <br />
+                      <br />
+                      <strong>Prestataires techniques :</strong> vos données
+                      peuvent être traitées par des prestataires intervenant
+                      uniquement pour le compte d'Alvon Digital Group
+                      (hébergement et base de données, traitement des paiements
+                      sur le site web, envoi de notifications ou alertes),
+                      soumis à des obligations strictes de confidentialité et de
+                      sécurité.
+                    </>
+                  ),
+                },
+                {
+                  title: "5. Conservation et vos droits",
+                  text: (
+                    <>
+                      <strong>Durée de conservation :</strong> les données liées
+                      au compte et à l'abonnement sont conservées pendant la
+                      durée d'utilisation active du service, puis supprimées ou
+                      archivées selon les délais nécessaires au suivi du service
+                      et aux obligations légales applicables.
+                      <br />
+                      <br />
+                      <strong>Vos droits :</strong> conformément au RGPD, vous
+                      disposez d'un droit d'accès, de rectification,
+                      d'effacement, de limitation et d'opposition concernant vos
+                      données personnelles.
+                      <br />
+                      <br />
+                      <strong>Suppression de compte :</strong> vous pouvez
+                      demander la suppression de votre compte et des données
+                      associées à tout moment depuis l'application (lorsque
+                      l'option est disponible) ou en écrivant à{" "}
+                      <a href="mailto:alvondigitalgroup@gmail.com">
+                        alvondigitalgroup@gmail.com
+                      </a>
+                      .
+                    </>
+                  ),
+                },
+                {
+                  title: "6. Recommandations concernant les tests SMS",
+                  text: (
+                    <>
+                      Lors de vos tests sur un forfait mobile personnel, évitez
+                      d'enchaîner plusieurs envois de SMS d'affilée, car
+                      certains opérateurs appliquent des filtres anti-spam
+                      automatiques.
+                    </>
+                  ),
                 },
               ]}
             />
@@ -1406,8 +1534,12 @@ function App() {
           element={
             <LegalPage
               title="Politique de confidentialité"
-              intro="Protect Assistance traite vos données avec rigueur et transparence dans le respect des exigences applicables."
+              intro="Protect Assistance traite vos données avec rigueur et transparence, dans le respect du Règlement Général sur la Protection des Données (RGPD) et des exigences applicables aux services mobiles."
               sections={[
+                {
+                  title: "Responsable du traitement",
+                  text: "Le service Protect Assistance est édité par :\n\nSociété : Alvon Digital Group\nAdresse : 163 rue Becquerel, 59500 Douai, France\nContact confidentialité : alvondigitalgroup@gmail.com",
+                },
                 {
                   title: "Collecte des données",
                   text: "Nous collectons uniquement les données nécessaires au bon fonctionnement du service et à la sécurité des utilisateurs.",
