@@ -4,6 +4,13 @@ import { createClient } from "@supabase/supabase-js";
 import logo from "../image/logoProtectAssistance.jpg";
 import appMobileImg from "../image/app_mobile.jpeg";
 import { featureCatalog, featureMap } from "./data/features";
+import {
+  MentionsLegalesPage,
+  PolitiqueConfidentialitePage,
+  CguPage,
+  CgvPage,
+  LegalFooterLinks,
+} from "./LegalPages";
 
 const reasons = [
   {
@@ -71,64 +78,45 @@ const securityPillars = [
 const plans = [
   {
     name: "Essai gratuit",
-    price: "0€ pendant 7 jours",
+    price: "7 jours gratuits",
     description:
-      "Testez Protect Assistance gratuitement pendant 7 jours avant de choisir un forfait.",
+      "Profitez de 7 jours d’essai gratuit avant la facturation de l’abonnement choisi.",
     features: [
-      "Accès complet aux fonctionnalités",
-      "Aucun engagement pendant l'essai",
-      "Choix du forfait à la fin de l'essai",
+      "Sans facturation pendant les 7 premiers jours",
+      "Résiliation possible avant la fin de l’essai",
+      "Facturation automatique du forfait choisi à l’issue de l’essai, sauf résiliation préalable",
     ],
     featured: false,
   },
   {
     name: "À la carte",
-    price: "7€ / bouton (par fonction)",
+    price: "7 € TTC / mois",
     description:
-      "Idéal pour activer uniquement les fonctions dont vous avez besoin.",
-    features: [
-      "Paiement par fonction activée",
-      "Activation flexible des boutons",
-      "Sans engagement",
-    ],
+      "Une formule mensuelle ou annuelle selon la périodicité choisie.",
+    features: ["84 € TTC en paiement annuel (en une seule fois)"],
     featured: false,
   },
-
   {
-    name: "Essentiel",
-    price: "19€ / mois",
-    description:
-      "Pour une protection de base avec alertes prioritaires et suivi simple.",
-    features: [
-      "Alerte personnalisée",
-      "Contacts de confiance",
-      "Suivi de position",
-    ],
+    name: "Essentielle",
+    price: "19 € TTC / mois",
+    description: "Une formule de protection adaptée aux besoins essentiels.",
+    features: ["228 € TTC en paiement annuel (en une seule fois)"],
+    featured: false,
+  },
+  {
+    name: "Pack Familial",
+    price: "30 € TTC / mois",
+    description: "Une formule d’abonnement destinée à la protection familiale.",
+    features: ["360 € TTC en paiement annuel (en une seule fois)"],
     featured: false,
   },
   {
     name: "Premium",
-    price: "39€ / mois",
+    price: "39 € TTC / mois",
     description:
-      "La solution complète pour une sécurité renforcée au quotidien.",
-    features: [
-      "Tout du plan Essentiel",
-      "Capture audio/vidéo",
-      "Détection avancée",
-    ],
+      "La formule complète pour une protection renforcée au quotidien.",
+    features: ["468 € TTC en paiement annuel (en une seule fois)"],
     featured: true,
-  },
-  {
-    name: "Pack Famille",
-    price: "30€ / mois (3 pers.)",
-    description:
-      "30 €/mois pour 3 personnes, puis 12 €/mois par personne supplémentaire, jusqu'à 5 personnes.",
-    features: [
-      "De 3 à 5 personnes",
-      "Gestion des profils famille",
-      "Alertes partagées en temps réel",
-    ],
-    featured: false,
   },
 ];
 
@@ -184,7 +172,7 @@ const faqItems = [
 ];
 
 const CONTACT_MAILTO =
-  "mailto:serviceclient@protectassistance-app.fr?subject=Demande%20Protect%20Assistance";
+  "mailto:services.client.alvongroup@gmail.com?subject=Demande%20Protect%20Assistance";
 const STORAGE_KEY = "protect-assistance-maintenance-mode";
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || "admin-2026";
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -755,13 +743,6 @@ function HomePage() {
                 <p className="qr-caption">
                   Disponible prochainement sur Google Play
                 </p>
-                {/* <a
-                  href="mailto:serviceclient@protectassistance-app.fr?subject=Demande%20Protect%20Assistance"
-                  className="btn btn-primary"
-                  onClick={(event) => openMailClient(event)}
-                >
-                  Télécharger l’application
-                </a> */}
               </div>
             </div>
           </div>
@@ -889,13 +870,7 @@ function HomePage() {
 
           <div className="footer-content">
             <p>© 2026 Protect Assistance. Tous droits réservés.</p>
-            <div className="footer-links">
-              <Link to="/mentions-legales">Mentions légales</Link>
-              <Link to="/politique-confidentialite">
-                Politique de confidentialité
-              </Link>
-              <Link to="/cgv">CGV</Link>
-            </div>
+            <LegalFooterLinks />
           </div>
         </div>
       </footer>
@@ -1109,13 +1084,7 @@ function FeatureDetailPage() {
 
           <div className="footer-content">
             <p>© 2026 Protect Assistance. Tous droits réservés.</p>
-            <div className="footer-links">
-              <Link to="/mentions-legales">Mentions légales</Link>
-              <Link to="/politique-confidentialite">
-                Politique de confidentialité
-              </Link>
-              <Link to="/cgv">CGV</Link>
-            </div>
+            <LegalFooterLinks />
           </div>
         </div>
       </footer>
@@ -1321,6 +1290,7 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
+
         <Route
           path="/admin"
           element={
@@ -1331,277 +1301,18 @@ function App() {
             />
           }
         />
+
         <Route path="/fonctionnalites/:slug" element={<FeatureDetailPage />} />
-        <Route
-          path="/mentions-legales"
-          element={
-            <LegalPage
-              title="Mentions légaux"
-              intro="Les informations ci-dessous décrivent l’identité et les conditions d’utilisation du service Protect Assistance."
-              sections={[
-                {
-                  title: "Éditeur du site",
-                  text: "Protect Assistance est édité par la société Protect Assistance, responsable du site et du service proposé.",
-                },
-                {
-                  title: "Hébergement",
-                  text: "Le site est hébergé sur un serveur sécurisé dans le respect des standards de sécurité applicables.",
-                },
-                {
-                  title: "Contact",
-                  text: "Pour toute demande, vous pouvez nous contacter à l’adresse serviceclient@protectassistance-app.fr.",
-                },
-              ]}
-            />
-          }
-        />
-        <Route
-          path="/mentions-legales.html"
-          element={
-            <LegalPage
-              title="Mentions légales"
-              intro="Les informations ci-dessous décrivent l’identité et les conditions d’utilisation du service Protect Assistance."
-              sections={[
-                {
-                  title: "Éditeur du site",
-                  text: "Protect Assistance est édité par la société Protect Assistance, responsable du site et du service proposé.",
-                },
-                {
-                  title: "Hébergement",
-                  text: "Le site est hébergé sur un serveur sécurisé dans le respect des standards de sécurité applicables.",
-                },
-                {
-                  title: "Contact",
-                  text: "Pour toute demande, vous pouvez nous contacter à l’adresse serviceclient@protectassistance-app.fr.",
-                },
-              ]}
-            />
-          }
-        />
+        <Route path="/mentions-legales" element={<MentionsLegalesPage />} />
+
         <Route
           path="/politique-confidentialite"
-          element={
-            <LegalPage
-              title="Politique de confidentialité"
-              intro="Protect Assistance traite vos données avec rigueur et transparence, dans le respect du Règlement Général sur la Protection des Données (RGPD) et des exigences applicables aux services mobiles."
-              sections={[
-                {
-                  title: "1. Responsable du traitement",
-                  text: (
-                    <>
-                      Le service Protect Assistance est édité par :
-                      <br />
-                      <br />
-                      Société : Alvon Digital Group
-                      <br />
-                      Adresse : 163 rue Becquerel, 59500 Douai, France
-                      <br />
-                      Contact confidentialité :{" "}
-                      <a href="mailto:alvondigitalgroup@gmail.com">
-                        alvondigitalgroup@gmail.com
-                      </a>
-                    </>
-                  ),
-                },
-                {
-                  title: "2. Collecte des données",
-                  text: (
-                    <>
-                      Nous collectons uniquement les données strictement
-                      nécessaires au fonctionnement du service, à la gestion de
-                      l'accès et à la sécurité des utilisateurs.
-                      <br />
-                      <br />
-                      <strong>Compte et accès :</strong> adresse e-mail,
-                      identifiants de connexion, date d'inscription (pour le
-                      suivi de la période d'essai) et statut d'abonnement.
-                      <br />
-                      <br />
-                      <strong>Alertes et sécurité :</strong> selon les fonctions
-                      activées par l'utilisateur, position géographique (précise
-                      ou approximative), contacts d'urgence désignés, messages
-                      ou alertes déclenchés par l'utilisateur et signaux de
-                      déclenchement (boutons physiques, alertes domicile ou
-                      détection de mouvement/chute si activés).
-                      <br />
-                      <br />
-                      <strong>Abonnements et paiements :</strong> informations
-                      de facturation et d'abonnement traitées par notre
-                      prestataire de paiement sécurisé Stripe lors de la
-                      souscription sur notre site web. Les coordonnées bancaires
-                      complètes ne sont pas stockées directement sur nos
-                      serveurs applicatifs.
-                      <br />
-                      <br />
-                      <strong>Technique et diagnostics :</strong> informations
-                      techniques de base (type d'appareil, version du système
-                      d'exploitation, journaux d'erreurs) nécessaires à la
-                      stabilité et à la sécurité de l'application.
-                    </>
-                  ),
-                },
-                {
-                  title: "3. Utilisation des données",
-                  text: (
-                    <>
-                      Les données collectées sont utilisées pour :
-                      <br />
-                      <br />
-                      • Créer et gérer votre compte utilisateur, vérifier votre
-                      période d'essai et confirmer l'état de votre abonnement
-                      actif.
-                      <br />
-                      <br />
-                      • Déclencher et transmettre les alertes et informations
-                      d'assistance vers les destinataires ou canaux configurés
-                      par l'utilisateur.
-                      <br />
-                      <br />• Prévenir les abus, sécuriser l'accès au service et
-                      maintenir la fiabilité technique de l'application.
-                    </>
-                  ),
-                },
-                {
-                  title: "4. Protection, partage et sous-traitants",
-                  text: (
-                    <>
-                      Des mesures techniques et organisationnelles adaptées,
-                      notamment le chiffrement des communications en transit via
-                      HTTPS et le contrôle strict des accès, protègent vos
-                      données et votre vie privée.
-                      <br />
-                      <br />
-                      <strong>Aucune vente de données :</strong> Alvon Digital
-                      Group ne vend ni ne loue vos données personnelles à des
-                      tiers.
-                      <br />
-                      <br />
-                      <strong>Prestataires techniques :</strong> vos données
-                      peuvent être traitées par des prestataires intervenant
-                      uniquement pour le compte d'Alvon Digital Group
-                      (hébergement et base de données, traitement des paiements
-                      sur le site web, envoi de notifications ou alertes),
-                      soumis à des obligations strictes de confidentialité et de
-                      sécurité.
-                    </>
-                  ),
-                },
-                {
-                  title: "5. Conservation et vos droits",
-                  text: (
-                    <>
-                      <strong>Durée de conservation :</strong> les données liées
-                      au compte et à l'abonnement sont conservées pendant la
-                      durée d'utilisation active du service, puis supprimées ou
-                      archivées selon les délais nécessaires au suivi du service
-                      et aux obligations légales applicables.
-                      <br />
-                      <br />
-                      <strong>Vos droits :</strong> conformément au RGPD, vous
-                      disposez d'un droit d'accès, de rectification,
-                      d'effacement, de limitation et d'opposition concernant vos
-                      données personnelles.
-                      <br />
-                      <br />
-                      <strong>Suppression de compte :</strong> vous pouvez
-                      demander la suppression de votre compte et des données
-                      associées à tout moment depuis l'application (lorsque
-                      l'option est disponible) ou en écrivant à{" "}
-                      <a href="mailto:alvondigitalgroup@gmail.com">
-                        alvondigitalgroup@gmail.com
-                      </a>
-                      .
-                    </>
-                  ),
-                },
-                {
-                  title: "6. Recommandations concernant les tests SMS",
-                  text: (
-                    <>
-                      Lors de vos tests sur un forfait mobile personnel, évitez
-                      d'enchaîner plusieurs envois de SMS d'affilée, car
-                      certains opérateurs appliquent des filtres anti-spam
-                      automatiques.
-                    </>
-                  ),
-                },
-              ]}
-            />
-          }
+          element={<PolitiqueConfidentialitePage />}
         />
-        <Route
-          path="/politique-confidentialite.html"
-          element={
-            <LegalPage
-              title="Politique de confidentialité"
-              intro="Protect Assistance traite vos données avec rigueur et transparence, dans le respect du Règlement Général sur la Protection des Données (RGPD) et des exigences applicables aux services mobiles."
-              sections={[
-                {
-                  title: "Responsable du traitement",
-                  text: "Le service Protect Assistance est édité par :\n\nSociété : Alvon Digital Group\nAdresse : 163 rue Becquerel, 59500 Douai, France\nContact confidentialité : alvondigitalgroup@gmail.com",
-                },
-                {
-                  title: "Collecte des données",
-                  text: "Nous collectons uniquement les données nécessaires au bon fonctionnement du service et à la sécurité des utilisateurs.",
-                },
-                {
-                  title: "Utilisation",
-                  text: "Les données sont utilisées pour fournir les services demandés, améliorer l’expérience et sécuriser l’accès.",
-                },
-                {
-                  title: "Protection",
-                  text: "Des mesures de sécurité adaptées sont mises en œuvre pour protéger vos données et votre vie privée.",
-                },
-              ]}
-            />
-          }
-        />
-        <Route
-          path="/cgv"
-          element={
-            <LegalPage
-              title="Conditions générales de vente"
-              intro="Les CGV définissent les conditions de souscription et d’utilisation des services Protect Assistance."
-              sections={[
-                {
-                  title: "Souscription",
-                  text: "L’abonnement est souscrit pour une durée définie selon la formule choisie par l’utilisateur.",
-                },
-                {
-                  title: "Paiements",
-                  text: "Les paiements sont traités selon les conditions détaillées lors de la souscription.",
-                },
-                {
-                  title: "Résiliation",
-                  text: "L’utilisateur peut mettre fin à son abonnement selon les conditions décrites dans l’offre contractuelle.",
-                },
-              ]}
-            />
-          }
-        />
-        <Route
-          path="/cgv.html"
-          element={
-            <LegalPage
-              title="Conditions générales de vente"
-              intro="Les CGV définissent les conditions de souscription et d’utilisation des services Protect Assistance."
-              sections={[
-                {
-                  title: "Souscription",
-                  text: "L’abonnement est souscrit pour une durée définie selon la formule choisie par l’utilisateur.",
-                },
-                {
-                  title: "Paiements",
-                  text: "Les paiements sont traités selon les conditions détaillées lors de la souscription.",
-                },
-                {
-                  title: "Résiliation",
-                  text: "L’utilisateur peut mettre fin à son abonnement selon les conditions décrites dans l’offre contractuelle.",
-                },
-              ]}
-            />
-          }
-        />
+
+        <Route path="/cgu" element={<CguPage />} />
+
+        <Route path="/cgv" element={<CgvPage />} />
       </Routes>
     </>
   );
